@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "Masala Dosa", "price": 3.5, "desc": "Crispy dosa with potato masala" },
+  { "id": 2, "name": "Paneer Butter Masala", "price": 5.5, "desc": "Creamy paneer curry" },
+  { "id": 3, "name": "Veg Biryani", "price": 4.75, "desc": "Fragrant basmati rice with veggies" }
+]

@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Menu — DigiMenu</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header container">
+    <h1 class="logo">DigiMenu</h1>
+    <nav>
+      <% if (user) { %>
+        <span class="muted">Welcome, <%= user.name %></span>
+      <% } %>
+      <a class="btn outline" href="/">Home</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <% if (code) { %>
+        <p class="muted">Accessed via QR: <strong><%= code %></strong></p>
+      <% } else if (user) { %>
+        <p class="muted">Logged in as <strong><%= user.email %></strong></p>
+      <% } %>
+
+      <h2>Menu</h2>
+      <ul class="menu-list">
+        <% menu.forEach(item => { %>
+          <li class="menu-item">
+            <div>
+              <strong><%= item.name %></strong>
+              <p class="muted small"><%= item.desc %></p>
+            </div>
+            <div class="price">$<%= item.price.toFixed(2) %></div>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>

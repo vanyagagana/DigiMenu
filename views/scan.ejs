@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Scan QR from Image — DigiMenu</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header container">
+    <h1 class="logo">DigiMenu</h1>
+  </header>
+
+  <main class="container">
+    <div class="card">
+      <h2>Upload QR Code Image</h2>
+      <p class="muted">Choose an image file containing a QR code.</p>
+
+      <input type="file" id="qr-file" accept="image/*" />
+
+      <div id="qr-result" class="notice" style="margin-top:1rem; display:none;"></div>
+
+      <div style="margin-top:1rem">
+        <a class="btn outline" href="/">Back</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/jquery.min.js"></script>
+  <script type="module">
+    import QrScanner from "/js/qr-scanner.min.js";
+
+    QrScanner.WORKER_PATH = "/js/qr-scanner-worker.min.js";
+
+    function redirectWithCode(code) {
+      window.location.href = "/menu?code=" + encodeURIComponent(code);
+    }
+
+    $(function () {
+      $("#qr-file").on("change", async function (e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        try {
+          const result = await QrScanner.scanImage(file, { returnDetailedScanResult: true });
+          $("#qr-result").text("QR detected: " + result.data).show();
+          console.log(result.data);
+          setTimeout(() => redirectWithCode(result.data), 1500);
+        } catch (err) {
+          $("#qr-result").text("No QR code found: " + err).show();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
