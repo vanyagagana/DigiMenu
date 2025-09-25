@@ -52,6 +52,10 @@
     QrScanner.WORKER_PATH = "/js/qr-scanner-worker.min.js";
 
     function redirectWithCode(code) {
+      if (!code || typeof code !== "string") {
+        alert("Invalid QR code scanned");
+        return;
+      }
       window.location.href = code;
     }
 
@@ -79,10 +83,11 @@
         if (!qrScanner) {
           qrScanner = new QrScanner(
             videoElem,
-            (decodedText) => {
-              $("#qr-camera-result").text("QR detected: " + decodedText).show();
+            (decodedResult) => {
+              const text = decodedResult.data || decodedResult;  // handle both string or object
+              $("#qr-camera-result").text("QR detected: " + text).show();
               qrScanner.stop();
-              setTimeout(() => redirectWithCode(decodedText), 1000);
+              setTimeout(() => redirectWithCode(text), 1000);
             },
             { highlightScanRegion: true, highlightCodeOutline: true }
           );
